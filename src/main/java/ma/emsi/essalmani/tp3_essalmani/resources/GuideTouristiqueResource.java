@@ -19,6 +19,8 @@ public class GuideTouristiqueResource {
      * Endpoint principal.
      * Exemple : GET /api/guide/lieu/Paris  ou /api/guide/lieu/Paris?nb=3
      */
+
+
     @GET
     @Path("lieu/{ville}")
     public Response villeOuPays(
@@ -35,5 +37,11 @@ public class GuideTouristiqueResource {
             String err = "{\"error\":\"Impossible de contacter le LLM : " + e.getMessage().replace("\"","'") + "\"}";
             return Response.status(Response.Status.INTERNAL_SERVER_ERROR).entity(err).type(MediaType.APPLICATION_JSON).build();
         }
+    }
+    @GET
+    @Path("lieu/{ville}/{nb}")
+    public Response villeAvecNb(@PathParam("ville") String ville, @PathParam("nb") int nb) {
+        String jsonResponse = llmClient.assistant().guide(ville, nb);
+        return Response.ok(jsonResponse, MediaType.APPLICATION_JSON).build();
     }
 }
